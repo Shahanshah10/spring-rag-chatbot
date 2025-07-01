@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: spring-rag-chatbot
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/zawals
+    username: zawals
+    password:
+
+  ai:
+    vertex:
+      ai:
+        gemini:
+          project-id: ${PROJECT_ID}
+          location: us-central1
+          chat:
+            options:
+              model: gemini-2.0-flash
+              temperature: 0.5
+        embedding:
+          project-id: spring-ai-learning
+          location: us-central1
+          text:
+            options:
+              model: text-embedding-004
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        schema-validation: true
+        remove-existing-vector-store-table: true
+        schema-name: public
+        table-name: vector_store
