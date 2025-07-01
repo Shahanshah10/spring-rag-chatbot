@@ -4,7 +4,7 @@ spring:
   main:
     allow-bean-definition-overriding: true
   datasource:
-    url: jdbc:postgresql://localhost:5432/zawals
+    url: ${DB_URL}
     username: zawals
     password:
 
@@ -19,7 +19,7 @@ spring:
               model: gemini-2.0-flash
               temperature: 0.5
         embedding:
-          project-id: spring-ai-learning
+          project-id:  ${PROJECT_ID}
           location: us-central1
           text:
             options:
